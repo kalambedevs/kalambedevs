@@ -168,88 +168,146 @@
                 </p>
             </div>
 
-            <!-- Diagonally Staggered Project Cards (Equal Width & Height, 2nd Card Offset by 50%) -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-14 w-full items-start">
+            <!-- Refined 3-Column Project Showcase Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8 w-full items-stretch">
                 
-                <!-- CARD 1: FixoraAI (Starts at top: 0%) -->
-                <div class="group relative bg-[#0E131F] border border-white/20 hover:border-[#22D3EE]/80 rounded-[28px] md:rounded-[32px] p-6 sm:p-8 flex flex-col justify-between transition-all duration-500 hover:-translate-y-2 shadow-[0_15px_35px_rgba(0,0,0,0.6)] hover:shadow-[0_25px_60px_rgba(34,211,238,0.15)] overflow-hidden min-h-[580px] sm:min-h-[620px]">
-                    <div class="absolute -top-24 -right-24 w-64 h-64 bg-[#22D3EE]/15 rounded-full blur-3xl pointer-events-none group-hover:bg-[#22D3EE]/25 transition-all duration-700"></div>
+                <!-- CARD 1: TradeCraft -->
+                <div class="group relative bg-[#0d1117] border border-white/10 hover:border-[#22D3EE]/50 rounded-[24px] p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 shadow-[0_12px_30px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_50px_rgba(34,211,238,0.12)] overflow-hidden">
+                    <div class="absolute -top-20 -right-20 w-52 h-52 bg-[#22D3EE]/10 rounded-full blur-3xl pointer-events-none group-hover:bg-[#22D3EE]/20 transition-all duration-500"></div>
 
                     <div>
                         <!-- Top Meta Bar -->
-                        <div class="flex items-center justify-between mb-5 relative z-10">
+                        <div class="flex items-center justify-between mb-4 relative z-10">
                             <div class="flex items-center gap-2">
-                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                                <span class="text-[#79EDFF] text-xs font-bold tracking-wider uppercase font-mono">01 / AI SAAS PRODUCT</span>
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                                <span class="text-[#79EDFF] text-[11px] font-bold tracking-wider uppercase font-mono">01 / FINTECH PLATFORM</span>
                             </div>
-                            <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-[11px] font-mono font-semibold">
-                                Live In Production
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-mono font-medium">
+                                Live App
                             </span>
                         </div>
 
-                        <!-- Visual Surface with Enhanced Contrast Frame -->
-                        <div class="relative rounded-[20px] overflow-hidden aspect-[16/10] w-full bg-[#05070A] border border-white/20 mb-6 group-hover:border-[#22D3EE]/50 transition-colors shadow-inner">
-                            <img src="../assets/fixoraaidashboard.png" alt="FixoraAI Brand Governance Dashboard" loading="lazy" decoding="async"
-                                class="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105">
-                            <div class="absolute inset-0 bg-gradient-to-t from-[#0E131F] via-transparent to-transparent opacity-85"></div>
-                            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs font-mono text-white px-3.5 py-2 rounded-xl bg-[#0E131F]/90 backdrop-blur-md border border-white/20 shadow-lg">
-                                <span class="font-medium">Multimodal Governance Suite</span>
-                                <span class="text-[#79EDFF] font-bold">Live App</span>
+                        <!-- Visual Surface -->
+                        <div class="relative rounded-[16px] overflow-hidden aspect-[16/10] w-full bg-[#06090F] border border-white/10 mb-5 group-hover:border-[#22D3EE]/40 transition-colors p-4 flex flex-col justify-between">
+                            <div class="flex items-center justify-between text-[11px] font-mono text-[#888888]">
+                                <span class="text-white font-semibold flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-[#22D3EE]"></span>
+                                    TradeCraft Terminal
+                                </span>
+                                <span class="text-emerald-400">+18.4%</span>
+                            </div>
+                            <!-- Stylized Chart Bars -->
+                            <div class="flex items-end gap-1.5 h-20 my-2 px-1">
+                                <div class="flex-1 bg-white/10 rounded-t h-[35%]"></div>
+                                <div class="flex-1 bg-white/15 rounded-t h-[52%]"></div>
+                                <div class="flex-1 bg-[#22D3EE]/30 rounded-t h-[45%]"></div>
+                                <div class="flex-1 bg-[#22D3EE]/50 rounded-t h-[68%]"></div>
+                                <div class="flex-1 bg-[#22D3EE]/40 rounded-t h-[60%]"></div>
+                                <div class="flex-1 bg-[#22D3EE]/70 rounded-t h-[82%]"></div>
+                                <div class="flex-1 bg-[#79EDFF] rounded-t h-[95%] shadow-[0_0_12px_rgba(121,237,255,0.4)]"></div>
+                            </div>
+                            <div class="flex items-center justify-between text-[11px] font-mono text-white px-3 py-1.5 rounded-lg bg-[#0d1117]/90 border border-white/10">
+                                <span class="text-[#A0A0A0]">Analytics &amp; Execution</span>
+                                <span class="text-[#79EDFF] font-semibold">Vercel</span>
                             </div>
                         </div>
 
-                        <h3 class="text-white text-[24px] sm:text-[28px] font-bold mb-2 tracking-tight group-hover:text-[#79EDFF] transition-colors">
-                            FixoraAI Brand Governance
+                        <h3 class="text-white text-[22px] font-bold mb-2 tracking-tight group-hover:text-[#79EDFF] transition-colors">
+                            TradeCraft
                         </h3>
-                        <p class="text-[#CCCCCC] text-[15px] font-normal leading-relaxed mb-6">
-                            Autonomous brand governance SaaS that ingests corporate rules, audits marketing creative in real time via Gemini Vision, and streamlines compliant publishing.
+                        <p class="text-[#A0A0A0] text-[14px] font-light leading-relaxed mb-6">
+                            Modern trading &amp; portfolio analytics platform engineered for real-time market insights, strategy tracking, and fast decision-making.
                         </p>
                     </div>
 
                     <div class="pt-2 relative z-10">
-                        <a href="https://fixoraai.onrender.com/" target="_blank" rel="noopener noreferrer"
-                            class="w-full inline-flex items-center justify-center gap-2 px-6 h-[50px] bg-white text-black font-semibold text-sm rounded-[12px] hover:bg-[#79EDFF] hover:shadow-[0_0_25px_rgba(121,237,255,0.4)] transition-all duration-200">
+                        <a href="https://trade-craft-nine.vercel.app/" target="_blank" rel="noopener noreferrer"
+                            class="w-full inline-flex items-center justify-center gap-2 px-5 h-[46px] bg-white text-black font-semibold text-[14px] rounded-[12px] hover:bg-[#79EDFF] hover:shadow-[0_0_20px_rgba(121,237,255,0.35)] transition-all duration-200">
                             <span>Open Live Platform</span>
                             <i data-lucide="external-link" class="w-4 h-4"></i>
                         </a>
                     </div>
                 </div>
 
-                <!-- CARD 2: Cake Shop Experience (Starts diagonally at middle / 50% top of Card 1 on Desktop & Tablet) -->
-                <div class="md:mt-48 lg:mt-64 group relative bg-[#0E131F] border border-white/20 hover:border-[#22D3EE]/80 rounded-[28px] md:rounded-[32px] p-6 sm:p-8 flex flex-col justify-between transition-all duration-500 hover:-translate-y-2 shadow-[0_15px_35px_rgba(0,0,0,0.6)] hover:shadow-[0_25px_60px_rgba(34,211,238,0.15)] overflow-hidden min-h-[580px] sm:min-h-[620px]">
-                    <div class="absolute -top-24 -right-24 w-64 h-64 bg-[#79EDFF]/15 rounded-full blur-3xl pointer-events-none group-hover:bg-[#79EDFF]/25 transition-all duration-700"></div>
+                <!-- CARD 2: FixoraAI -->
+                <div class="group relative bg-[#0d1117] border border-white/10 hover:border-[#22D3EE]/50 rounded-[24px] p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 shadow-[0_12px_30px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_50px_rgba(34,211,238,0.12)] overflow-hidden">
+                    <div class="absolute -top-20 -right-20 w-52 h-52 bg-[#22D3EE]/10 rounded-full blur-3xl pointer-events-none group-hover:bg-[#22D3EE]/20 transition-all duration-500"></div>
 
                     <div>
                         <!-- Top Meta Bar -->
-                        <div class="flex items-center justify-between mb-5 relative z-10">
-                            <span class="text-[#79EDFF] text-xs font-bold tracking-wider uppercase font-mono">02 / E-COMMERCE PORTAL</span>
-                            <span class="px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs text-gray-200 font-mono font-medium">
+                        <div class="flex items-center justify-between mb-4 relative z-10">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                                <span class="text-[#79EDFF] text-[11px] font-bold tracking-wider uppercase font-mono">02 / AI SAAS PRODUCT</span>
+                            </div>
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-mono font-medium">
+                                Live App
+                            </span>
+                        </div>
+
+                        <!-- Visual Surface -->
+                        <div class="relative rounded-[16px] overflow-hidden aspect-[16/10] w-full bg-[#06090F] border border-white/10 mb-5 group-hover:border-[#22D3EE]/40 transition-colors">
+                            <img src="../assets/fixoraaidashboard.png" alt="FixoraAI Brand Governance Dashboard" loading="lazy" decoding="async"
+                                class="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#0d1117] via-transparent to-transparent opacity-80"></div>
+                            <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between text-[11px] font-mono text-white px-3 py-1.5 rounded-lg bg-[#0d1117]/90 backdrop-blur-md border border-white/10">
+                                <span class="text-[#A0A0A0]">Multimodal Governance</span>
+                                <span class="text-[#79EDFF] font-semibold">Gemini AI</span>
+                            </div>
+                        </div>
+
+                        <h3 class="text-white text-[22px] font-bold mb-2 tracking-tight group-hover:text-[#79EDFF] transition-colors">
+                            FixoraAI Brand Governance
+                        </h3>
+                        <p class="text-[#A0A0A0] text-[14px] font-light leading-relaxed mb-6">
+                            Autonomous brand governance SaaS that ingests corporate rules, audits marketing creative in real time via Gemini Vision, and streamlines compliant publishing.
+                        </p>
+                    </div>
+
+                    <div class="pt-2 relative z-10">
+                        <a href="https://fixoraai.onrender.com/" target="_blank" rel="noopener noreferrer"
+                            class="w-full inline-flex items-center justify-center gap-2 px-5 h-[46px] bg-white text-black font-semibold text-[14px] rounded-[12px] hover:bg-[#79EDFF] hover:shadow-[0_0_20px_rgba(121,237,255,0.35)] transition-all duration-200">
+                            <span>Open Live Platform</span>
+                            <i data-lucide="external-link" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- CARD 3: Cake Shop Experience -->
+                <div class="group relative bg-[#0d1117] border border-white/10 hover:border-[#22D3EE]/50 rounded-[24px] p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 shadow-[0_12px_30px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_50px_rgba(34,211,238,0.12)] overflow-hidden md:col-span-2 lg:col-span-1">
+                    <div class="absolute -top-20 -right-20 w-52 h-52 bg-[#79EDFF]/10 rounded-full blur-3xl pointer-events-none group-hover:bg-[#79EDFF]/20 transition-all duration-500"></div>
+
+                    <div>
+                        <!-- Top Meta Bar -->
+                        <div class="flex items-center justify-between mb-4 relative z-10">
+                            <span class="text-[#79EDFF] text-[11px] font-bold tracking-wider uppercase font-mono">03 / E-COMMERCE PORTAL</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-[11px] text-gray-200 font-mono font-medium">
                                 Case Study
                             </span>
                         </div>
 
-                        <!-- Image Container with Exact Same Aspect Ratio -->
-                        <div class="relative rounded-[20px] overflow-hidden aspect-[16/10] w-full bg-[#05070A] border border-white/20 mb-6 group-hover:border-[#22D3EE]/50 transition-colors shadow-inner">
+                        <!-- Visual Surface -->
+                        <div class="relative rounded-[16px] overflow-hidden aspect-[16/10] w-full bg-[#06090F] border border-white/10 mb-5 group-hover:border-[#22D3EE]/40 transition-colors">
                             <img src="../cakeCaseStudy/images/cake-celebration.jpg" alt="Artisanal Cake Shop Experience" loading="lazy" decoding="async"
                                 class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105">
-                            <div class="absolute inset-0 bg-gradient-to-t from-[#0E131F] via-transparent to-transparent opacity-85"></div>
-                            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs font-mono text-white px-3.5 py-2 rounded-xl bg-[#0E131F]/90 backdrop-blur-md border border-white/20 shadow-lg">
-                                <span class="font-medium">Custom Ordering Engine</span>
-                                <span class="text-[#79EDFF] font-bold">Live Demo</span>
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#0d1117] via-transparent to-transparent opacity-80"></div>
+                            <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between text-[11px] font-mono text-white px-3 py-1.5 rounded-lg bg-[#0d1117]/90 backdrop-blur-md border border-white/10">
+                                <span class="text-[#A0A0A0]">Custom Ordering Engine</span>
+                                <span class="text-[#79EDFF] font-semibold">Live Demo</span>
                             </div>
                         </div>
 
-                        <h3 class="text-white text-[24px] sm:text-[28px] font-bold mb-2 tracking-tight group-hover:text-[#79EDFF] transition-colors">
+                        <h3 class="text-white text-[22px] font-bold mb-2 tracking-tight group-hover:text-[#79EDFF] transition-colors">
                             Atelier Cake Shop Experience
                         </h3>
-                        <p class="text-[#CCCCCC] text-[15px] font-normal leading-relaxed mb-6">
+                        <p class="text-[#A0A0A0] text-[14px] font-light leading-relaxed mb-6">
                             Tailored e-commerce ordering architecture and administrative workflow suite designed to maximize conversions for a high-end bakery.
                         </p>
                     </div>
 
                     <div class="pt-2 relative z-10">
                         <a href="../cakeCaseStudy/cakeindex.html"
-                            class="w-full inline-flex items-center justify-center gap-2 px-5 h-[50px] bg-transparent border border-white/30 text-white font-semibold text-sm rounded-[12px] hover:bg-white hover:text-black hover:border-white transition-all duration-300">
+                            class="w-full inline-flex items-center justify-center gap-2 px-5 h-[46px] bg-white/5 border border-white/15 text-white font-semibold text-[14px] rounded-[12px] hover:bg-white hover:text-black transition-all duration-200">
                             <span>Explore Case Study</span>
                             <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </a>
