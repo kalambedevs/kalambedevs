@@ -1056,13 +1056,14 @@
                     <form id="contact-form" class="bg-[#0A0D14]/90 backdrop-blur-md border border-white/10 rounded-[20px] sm:rounded-[28px] p-5 sm:p-8 md:p-10 shadow-2xl relative">
                         <!-- Top Accent Line -->
                         <div class="absolute top-0 left-8 right-8 h-[1px] bg-gradient-to-r from-transparent via-[#79EDFF]/50 to-transparent"></div>
+                        <input type="checkbox" name="botcheck" class="hidden" style="display: none;" tabindex="-1" autocomplete="off">
 
                         <!-- Project Type Selector Pills -->
                         <div class="mb-7">
                             <label id="project-type-label" class="block text-gray-300 text-[13px] md:text-[14px] font-medium mb-3">
                                 What are you looking to build? <span class="text-[#79EDFF] font-bold">*</span>
                             </label>
-                            <input type="hidden" id="selected-service-input" value="Websites">
+                            <input type="hidden" id="selected-service-input" name="service" value="Websites">
                             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" role="radiogroup" aria-labelledby="project-type-label">
                                 <button type="button" data-service="Websites" role="radio" aria-checked="true"
                                     class="service-option-btn h-[42px] px-3 rounded-[10px] text-[13px] sm:text-[14px] font-medium bg-white text-black border border-white transition-all duration-200 text-center truncate cursor-pointer">
@@ -1089,7 +1090,7 @@
                                 <label for="contact-first-name" class="block text-gray-300 text-[13px] md:text-[14px] font-medium mb-2">
                                     First Name <span class="text-[#79EDFF] font-bold">*</span>
                                 </label>
-                                <input id="contact-first-name" type="text" required placeholder="John"
+                                <input id="contact-first-name" name="first_name" type="text" required placeholder="John"
                                     class="w-full bg-[#030406] text-white border border-white/10 rounded-[10px] px-4 py-3 sm:py-3.5 text-[15px] placeholder:text-gray-600 focus:outline-none focus:border-[#79EDFF] focus:ring-1 focus:ring-[#79EDFF]/40 transition-colors">
                             </div>
 
@@ -1097,7 +1098,7 @@
                                 <label for="contact-last-name" class="block text-gray-300 text-[13px] md:text-[14px] font-medium mb-2">
                                     Last Name <span class="text-[#79EDFF] font-bold">*</span>
                                 </label>
-                                <input id="contact-last-name" type="text" required placeholder="Doe"
+                                <input id="contact-last-name" name="last_name" type="text" required placeholder="Doe"
                                     class="w-full bg-[#030406] text-white border border-white/10 rounded-[10px] px-4 py-3 sm:py-3.5 text-[15px] placeholder:text-gray-600 focus:outline-none focus:border-[#79EDFF] focus:ring-1 focus:ring-[#79EDFF]/40 transition-colors">
                             </div>
                         </div>
@@ -1108,7 +1109,7 @@
                                 <label for="contact-email" class="block text-gray-300 text-[13px] md:text-[14px] font-medium mb-2">
                                     Email Address <span class="text-[#79EDFF] font-bold">*</span>
                                 </label>
-                                <input id="contact-email" type="email" required placeholder="john@example.com"
+                                <input id="contact-email" name="email" type="email" required placeholder="john@example.com"
                                     class="w-full bg-[#030406] text-white border border-white/10 rounded-[10px] px-4 py-3 sm:py-3.5 text-[15px] placeholder:text-gray-600 focus:outline-none focus:border-[#79EDFF] focus:ring-1 focus:ring-[#79EDFF]/40 transition-colors">
                             </div>
 
@@ -1117,7 +1118,7 @@
                                     Mobile Number <span class="text-[#79EDFF] font-bold">*</span>
                                 </label>
                                 <div class="flex">
-                                    <select id="contact-country-code" required aria-label="Country Code"
+                                    <select id="contact-country-code" name="country_code" required aria-label="Country Code"
                                         class="bg-[#030406] text-white border border-white/10 rounded-l-[10px] px-2.5 sm:px-3 py-3 sm:py-3.5 text-[13px] sm:text-[14px] focus:outline-none focus:border-[#79EDFF] focus:ring-1 focus:ring-[#79EDFF]/40 transition-colors cursor-pointer shrink-0 border-r-0 max-w-[105px] sm:max-w-[120px]">
                                         <option value="+1" class="bg-[#0b0e14] text-white">US (+1)</option>
                                         <option value="+91" class="bg-[#0b0e14] text-white" selected>IN (+91)</option>
@@ -1128,7 +1129,7 @@
                                         <option value="+49" class="bg-[#0b0e14] text-white">DE (+49)</option>
                                         <option value="+65" class="bg-[#0b0e14] text-white">SG (+65)</option>
                                     </select>
-                                    <input id="contact-mobile" type="tel" required placeholder="98765 43210" aria-label="Mobile Number"
+                                    <input id="contact-mobile" name="mobile" type="tel" required placeholder="98765 43210" aria-label="Mobile Number"
                                         class="w-full bg-[#030406] text-white border border-white/10 rounded-r-[10px] px-3 sm:px-4 py-3 sm:py-3.5 text-[15px] placeholder:text-gray-600 focus:outline-none focus:border-[#79EDFF] focus:ring-1 focus:ring-[#79EDFF]/40 transition-colors">
                                 </div>
                             </div>
@@ -1139,18 +1140,21 @@
                             <label for="contact-message" class="block text-gray-300 text-[13px] md:text-[14px] font-medium mb-2">
                                 Project Brief & Business Goals <span class="text-[#79EDFF] font-bold">*</span>
                             </label>
-                            <textarea id="contact-message" rows="4" required
+                            <textarea id="contact-message" name="message" rows="4" required
                                 placeholder="Tell us about the project, target audience, timeline, or key problem you want to solve..."
                                 class="w-full bg-[#030406] text-white border border-white/10 rounded-[10px] px-4 py-3 sm:py-3.5 text-[15px] placeholder:text-gray-600 focus:outline-none focus:border-[#79EDFF] focus:ring-1 focus:ring-[#79EDFF]/40 transition-colors resize-y"></textarea>
                         </div>
+
+                        <!-- Error Feedback (Hidden by Default) -->
+                        <div id="contact-error" role="alert" class="hidden mb-5 px-4 py-3 rounded-[10px] bg-red-500/10 border border-red-500/30 text-red-300 text-sm"></div>
 
                         <!-- Submit Area: Responsive Stack on Small Screens -->
                         <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-2 border-t border-white/5">
                             <p class="text-xs text-gray-400">
                                 Required fields marked with <span class="text-[#79EDFF]">*</span>
                             </p>
-                            <button type="submit"
-                                class="w-full sm:w-auto px-8 h-[48px] sm:h-[52px] bg-white text-black font-semibold text-[15px] rounded-[10px] hover:bg-[#79EDFF] transition-all duration-200 inline-flex items-center justify-center gap-2 cursor-pointer group shadow-[0_4px_20px_rgba(255,255,255,0.1)] hover:shadow-[0_4px_25px_rgba(121,237,255,0.3)]">
+                            <button type="submit" id="contact-submit-btn"
+                                class="w-full sm:w-auto px-8 h-[48px] sm:h-[52px] bg-white text-black font-semibold text-[15px] rounded-[10px] hover:bg-[#79EDFF] transition-all duration-200 inline-flex items-center justify-center gap-2 cursor-pointer group shadow-[0_4px_20px_rgba(255,255,255,0.1)] hover:shadow-[0_4px_25px_rgba(121,237,255,0.3)] disabled:opacity-60 disabled:cursor-not-allowed">
                                 <span>Send Message</span>
                                 <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"></i>
                             </button>

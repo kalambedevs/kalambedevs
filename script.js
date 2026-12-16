@@ -90,43 +90,116 @@ timelineItems.forEach(item => {
     timelineObserver.observe(item);
 });
 
-// Contact Form Interactive Handling
+// Contact Form Interactive Handling & Email Delivery (Web3Forms)
+const WEB3FORMS_ACCESS_KEY = 'becd8d20-70ef-41cc-85e8-80edb750521e';
 const serviceOptionBtns = document.querySelectorAll('.service-option-btn');
 const selectedServiceInput = document.getElementById('selected-service-input');
 const contactForm = document.getElementById('contact-form');
 const contactSuccess = document.getElementById('contact-success');
 const contactSuccessText = document.getElementById('contact-success-text');
 const contactResetBtn = document.getElementById('contact-reset-btn');
+const contactError = document.getElementById('contact-error');
+const contactSubmitBtn = document.getElementById('contact-submit-btn');
+
+const setActiveServicePill = (targetBtn) => {
+    if (!targetBtn || !selectedServiceInput) return;
+    serviceOptionBtns.forEach(b => {
+        b.classList.remove('bg-white', 'text-black', 'border-white');
+        b.classList.add('bg-[#111827]', 'text-white/80', 'border-white/10');
+        b.setAttribute('aria-checked', 'false');
+    });
+    targetBtn.classList.add('bg-white', 'text-black', 'border-white');
+    targetBtn.classList.remove('bg-[#111827]', 'text-white/80', 'border-white/10');
+    targetBtn.setAttribute('aria-checked', 'true');
+    selectedServiceInput.value = targetBtn.getAttribute('data-service') || 'Websites';
+};
 
 if (serviceOptionBtns.length && selectedServiceInput) {
     serviceOptionBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            serviceOptionBtns.forEach(b => {
-                b.classList.remove('bg-white', 'text-black', 'border-white');
-                b.classList.add('bg-[#111827]', 'text-white/80', 'border-white/10');
-                b.setAttribute('aria-checked', 'false');
-            });
-            btn.classList.add('bg-white', 'text-black', 'border-white');
-            btn.classList.remove('bg-[#111827]', 'text-white/80', 'border-white/10');
-            btn.setAttribute('aria-checked', 'true');
-            selectedServiceInput.value = btn.getAttribute('data-service') || 'Websites';
-        });
+        btn.addEventListener('click', () => setActiveServicePill(btn));
     });
 }
 
 if (contactForm && contactSuccess) {
-    contactForm.addEventListener('submit', (e) => {
+    contactForm.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const firstName = document.getElementById('contact-first-name')?.value || '';
-        const emailVal = document.getElementById('contact-email')?.value || '';
-        if (contactSuccessText) {
-            contactSuccessText.textContent = `Thank you${firstName ? ', ' + firstName : ''}! We've received your project details and problem constraints. We will follow up at ${emailVal} within 24 hours.`;
+
+        const firstName = document.getElementById('contact-first-name')?.value.trim() || '';
+        const lastName = document.getElementById('contact-last-name')?.value.trim() || '';
+        const emailVal = document.getElementById('contact-email')?.value.trim() || '';
+        const countryCode = document.getElementById('contact-country-code')?.value || '';
+        const mobileVal = document.getElementById('contact-mobile')?.value.trim() || '';
+        const serviceVal = selectedServiceInput?.value || 'Websites';
+        const budgetEl = document.getElementById('contact-budget');
+        const timelineEl = document.getElementById('contact-timeline');
+        const messageVal = document.getElementById('contact-message')?.value.trim() || '';
+        const botcheckVal = contactForm.querySelector('input[name="botcheck"]')?.checked || false;
+
+        if (botcheckVal) return;
+
+        if (contactError) {
+            contactError.classList.add('hidden');
+            contactError.textContent = '';
         }
-        contactForm.classList.add('hidden');
-        contactSuccess.classList.remove('hidden');
-        contactSuccess.classList.add('flex');
-        if (window.lucide) {
-            window.lucide.createIcons();
+
+        const originalBtnHTML = contactSubmitBtn ? contactSubmitBtn.innerHTML : '';
+        if (contactSubmitBtn) {
+            contactSubmitBtn.disabled = true;
+            contactSubmitBtn.innerHTML = '<span>Sending...</span>';
+        }
+
+        const payload = {
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject: `New KD Inquiry: ${firstName} ${lastName} (${serviceVal})`,
+            from_name: 'Kalambe Devs Website',
+            replyto: emailVal,
+            Service: serviceVal,
+            'Client Name': `${firstName} ${lastName}`.trim(),
+            Email: emailVal,
+            Phone: `${countryCode} ${mobileVal}`.trim(),
+            ...(budgetEl ? { 'Expected Budget': budgetEl.value } : {}),
+            ...(timelineEl ? { 'Target Timeline': timelineEl.value } : {}),
+            'Project Brief': messageVal
+        };
+
+        try {
+            const response = await fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(result.message || 'Unable to send message right now.');
+            }
+
+            if (contactSuccessText) {
+                contactSuccessText.textContent = `Thank you${firstName ? ', ' + firstName : ''}! We've received your project details and will follow up at ${emailVal} within 24 hours.`;
+            }
+            contactForm.classList.add('hidden');
+            contactSuccess.classList.remove('hidden');
+            contactSuccess.classList.add('flex');
+            if (window.lucide) {
+                window.lucide.createIcons();
+            }
+        } catch (err) {
+            if (contactError) {
+                contactError.textContent = 'Could not send right now. Please email us directly at kalambedevs@gmail.com.';
+                contactError.classList.remove('hidden');
+            }
+        } finally {
+            if (contactSubmitBtn) {
+                contactSubmitBtn.disabled = false;
+                contactSubmitBtn.innerHTML = originalBtnHTML;
+                if (window.lucide) {
+                    window.lucide.createIcons();
+                }
+            }
         }
     });
 }
@@ -134,6 +207,12 @@ if (contactForm && contactSuccess) {
 if (contactResetBtn && contactForm && contactSuccess) {
     contactResetBtn.addEventListener('click', () => {
         contactForm.reset();
+        if (serviceOptionBtns.length) {
+            setActiveServicePill(serviceOptionBtns[0]);
+        }
+        if (contactError) {
+            contactError.classList.add('hidden');
+        }
         contactForm.classList.remove('hidden');
         contactSuccess.classList.add('hidden');
         contactSuccess.classList.remove('flex');
