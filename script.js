@@ -189,7 +189,7 @@ if (contactForm && contactSuccess) {
             }
         } catch (err) {
             if (contactError) {
-                contactError.textContent = 'Could not send right now. Please email us directly at kalambedevs@gmail.com.';
+                contactError.textContent = 'Could not send right now. Please email us directly at hello@kalambedevs.com.';
                 contactError.classList.remove('hidden');
             }
         } finally {
